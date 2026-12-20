@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Instagram</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#fff;--fg:#262626;--mute:#8e8e8e;--line:#dbdbdb;--blue:#0095f6;--bubble:#efefef;--chip:#efefef;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#f5f5f5;--mute:#a8a8a8;--line:#262626;--bubble:#262626;--chip:#363636;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+#app.nonav{padding-bottom:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid var(--blue)}
+svg{display:block}
+.ico{position:relative;display:inline-block;width:24px;height:24px;flex:none}
+.ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ico.on svg{stroke-width:2.6}
+.sp{flex:1}
+.badge{position:absolute;top:-6px;right:-8px;background:#ff3040;color:#fff;font-size:11px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--bg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:18px;height:46px;padding:0 14px}
+.bar.line{border-bottom:1px solid var(--line)}
+.logo{font:italic 700 27px "Snell Roundhand","Brush Script MT","Segoe Script",cursive;letter-spacing:.5px}
+.un{font-size:20px;font-weight:700;display:flex;align-items:center;gap:5px}
+.ttl{font-size:16px;font-weight:700}
+.ver{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-left:3px}
+.av{border-radius:50%;background-size:cover;background-position:center;color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
+.av.xs{width:32px;height:32px;font-size:13px}.av.sm{width:30px;height:30px;font-size:12px}.av.md{width:56px;height:56px;font-size:21px}.av.lg{width:86px;height:86px;font-size:32px}
+.ring{padding:3px;border-radius:50%;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);flex:none}
+.ring .in{border:3px solid var(--bg);border-radius:50%}
+.stories{display:flex;gap:14px;padding:6px 14px 12px;overflow-x:auto;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.st{width:68px;text-align:center;flex:none;font-size:12px}
+.st .lb{display:block;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.row b{font-weight:600}
+.ph{display:block;width:100%}
+.photo{width:100%;aspect-ratio:4/5;background-size:cover;background-position:center;display:grid;place-items:center;font-size:90px}
+.acts{display:flex;align-items:center;gap:16px;padding:10px 12px 4px}
+.pad{padding:0 12px}.pad p{margin:3px 0;word-wrap:break-word}
+.more,.mute{color:var(--mute)}
+.more{display:block;padding:2px 0}
+.time{color:var(--mute);font-size:12px;margin:6px 0 18px!important}
+.cm{display:flex;gap:10px;padding:8px 0;align-items:flex-start}
+.cm .b{flex:1;min-width:0}.cm .b p{margin:0}.cm .m{color:var(--mute);font-size:12px;margin-top:3px!important}
+.top{display:flex;align-items:center;gap:20px;padding:10px 16px}
+.stats{display:flex;flex:1;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:17px}.stats span{font-size:13px}
+.info{padding:0 16px 12px}.info p{margin:1px 0;white-space:pre-line}.info .nm{font-weight:600}
+.btns{display:flex;gap:6px;padding:0 16px 14px}
+.btns div{flex:1;background:var(--chip);border-radius:8px;padding:7px 0;font-weight:600;text-align:center}
+.hl{display:flex;gap:16px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.hl .st{width:66px}
+.hc{width:64px;height:64px;border-radius:50%;border:1px solid var(--line);padding:3px}
+.hc div{width:100%;height:100%;border-radius:50%;background:var(--chip);background-size:cover;background-position:center;display:grid;place-items:center;font-size:24px}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs span{flex:1;display:grid;place-items:center;height:44px;color:var(--mute)}
+.tabs span.on{color:var(--fg);box-shadow:inset 0 -1px var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
+.cell{display:block;aspect-ratio:3/4;background-size:cover;background-position:center;font-size:36px;width:100%;text-align:center;line-height:1}
+.cell .photo{aspect-ratio:3/4;font-size:36px}
+.nav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:0 0 env(safe-area-inset-bottom,0px);height:calc(50px + env(safe-area-inset-bottom,0px));z-index:6}
+.nav button{padding:10px 18px}
+.nav .av{width:26px;height:26px;font-size:11px}
+.nav .av.on{outline:2px solid var(--fg);outline-offset:2px}
+.search{margin:4px 14px 10px;background:var(--chip);border-radius:10px;padding:9px 12px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.search .ico{width:18px;height:18px}
+.sub{display:flex;padding:4px 14px 6px;font-weight:700}.sub .blue{color:var(--blue);font-weight:600}
+.ci{display:flex;align-items:center;gap:12px;padding:9px 14px;width:100%}
+.ci .t{flex:1;min-width:0}.ci .t b{display:block;font-weight:400}.ci.u .t b{font-weight:700}
+.ci .t span{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ci.u .t span{color:var(--fg);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.hd{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.hd b{display:block;font-weight:700;line-height:1.1}.hd span.s{display:block;color:var(--mute);font-size:12px}
+.msgs{display:flex;flex-direction:column;gap:3px;padding:10px 12px 90px}
+.m{max-width:74%;padding:8px 14px;border-radius:20px;background:var(--bubble);align-self:flex-start;word-wrap:break-word;white-space:pre-line}
+.m.me{background:#3797f0;color:#fff;align-self:flex-end}
+.day{align-self:center;color:var(--mute);font-size:12px;margin:12px 0 8px}
+.seen{align-self:flex-end;color:var(--mute);font-size:11px;margin-top:2px}
+.inp{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.inp div{display:flex;align-items:center;gap:12px;background:var(--chip);border-radius:24px;padding:6px 14px 6px 6px;color:var(--mute)}
+.inp .cam{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+.inp .cam .ico{width:18px;height:18px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.onerror=function(m,u,l){var a=document.getElementById('app');a.innerHTML='<pre style="padding:16px;white-space:pre-wrap;color:#f55">Ada kesalahan di kode:\n'+m+' (baris '+l+')</pre>'};
+/* =====================================================
+   EDIT BAGIAN INI SAJA (sampai garis penutup di bawah)
+   Foto: isi img dengan nama file ("foto1.jpg") atau link foto.
+   Kalau img dikosongkan, tampil warna + emoji sebagai contoh.
+   ===================================================== */
+var START="me"; // "me" = langsung ke profil, "home" = langsung ke beranda
+
+var U={
+  user:"0_3any4w", name:"A.", verified:false,
+  bio:"\nBaris kedua bio",
+  followers:"51", following:"36",
+  img:"" // foto profil
+};
+
+var POSTS=[ // urutan: yang paling baru di atas
+  {img:"",e:"🌆",c:"linear-gradient(135deg,#667eea,#764ba2)",cap:"Sore di kota ini.",likes:"1.208",time:"2 hari lalu",
+   cm:[["sahabat","Bagus banget!","1 hr","3"],["temen_kampus","Kapan kita ke sana lagi?","1 hr","1"]]},
+  {img:"",e:"☕",c:"linear-gradient(135deg,#c79081,#dfa579)",cap:"Kopi dulu biar waras.",likes:"864",time:"4 hari lalu",
+   cm:[["sahabat","Kopi terus 😂","3 hr","2"]]},
+  {img:"",e:"🌙",c:"linear-gradient(135deg,#0f2027,#2c5364)",cap:"Susah tidur.",likes:"2.031",time:"1 minggu lalu",cm:[]},
+  {img:"",e:"🎧",c:"linear-gradient(135deg,#ff9a9e,#fad0c4)",cap:"Lagu ini lagi.",likes:"540",time:"1 minggu lalu",
+   cm:[["temen_kampus","Kirim playlist-nya dong","6 hr","1"]]},
+  {img:"",e:"🌿",c:"linear-gradient(135deg,#11998e,#38ef7d)",cap:"Jalan pagi.",likes:"976",time:"2 minggu lalu",cm:[]},
+  {img:"",e:"📚",c:"linear-gradient(135deg,#f6d365,#fda085)",cap:"Tugas numpuk.",likes:"423",time:"2 minggu lalu",cm:[]},
+  {img:"",e:"🌧️",c:"linear-gradient(135deg,#4b6cb7,#182848)",cap:"Hujan lagi.",likes:"1.502",time:"3 minggu lalu",cm:[]},
+  {img:"",e:"🍜",c:"linear-gradient(135deg,#fc4a1a,#f7b733)",cap:"Makan malam.",likes:"715",time:"3 minggu lalu",cm:[]},
+  {img:"",e:"✨",c:"linear-gradient(135deg,#a18cd1,#fbc2eb)",cap:"Akhir tahun.",likes:"3.320",time:"1 bulan lalu",cm:[]}
+];
+
+/* Isi DM. m = daftar pesan: ["d","teks hari"], ["them","pesan lawan"], ["me","pesan kamu"]
+   unread:1 = ada titik biru dan angka merah. seen:true = muncul tulisan Dilihat */
+var CHATS=[
+  {n:"Nama Pacar",img:"",sub:"Aktif 5 mnt lalu",t:"2 j",unread:1,seen:false,
+   m:[["d","Kemarin 21.14"],["them","Udah sampai rumah?"],["me","Udah, baru banget"],["them","Yaudah istirahat ya"],["them","Besok jadi kan?"]]},
+  {n:"Sahabat",img:"",sub:"Aktif 2 j lalu",t:"1 hr",unread:0,seen:true,
+   m:[["them","Eh liat postingan terbarumu"],["me","Haha iya itu random banget"],["them","Aku suka sih"],["me","Makasih 😆"]]},
+  {n:"Manajer",img:"",sub:"Aktif kemarin",t:"3 hr",unread:0,seen:false,
+   m:[["them","Jadwal minggu depan sudah masuk ya."],["me","Siap, makasih"]]}
+];
+/* ===================== SELESAI EDIT ===================== */
+
+var P={
+home:'<path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+reels:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18M9 3l3 6M15 3l3 6M10 13l5 3-5 3z"/>',
+send:'<path d="M22 3L9.5 10.5"/><path d="M22 3l-7 18-5.5-10.5L2 8.5z"/>',
+heart:'<path d="M12 21s-8-5.2-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 5.8-8 11-8 11z"/>',
+cmt:'<path d="M21 12a8.5 8.5 0 01-12.4 7.5L3 21l1.5-5.5A8.5 8.5 0 1121 12z"/>',
+save:'<path d="M6 3h12v18l-6-5-6 5z"/>',
+dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
+plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+chev:'<path d="M6 9l6 6 6-6"/>',
+grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+tag:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="2.5"/><path d="M7 18c1-3 9-3 10 0"/>',
+call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
+video:'<rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/>',
+cam:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.500-3h5L16 7"/><circle cx="12" cy="13.500" r="3.500"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M3 17l5-4 4 3 3-2 6 4"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'
+};
+function ic(n,cls){return '<span class="ico '+(cls||'')+'"><svg viewBox="0 0 24 24">'+P[n]+'</svg></span>'}
+var VER='<svg class="ver" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0095f6" stroke="none"/><path d="M7.500 12.500l3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2.400"/></svg>';
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return "linear-gradient(135deg,hsl("+h+",65%,58%),hsl("+((h+40)%360)+",70%,42%))"}
+function bgi(u){return "background-image:url('"+String(u).replace(/'/g,"%27")+"')"}
+function av(o,cls){
+  var nm=o.n||o.user||o.u||"?";
+  var st=o.img?bgi(o.img):"background:"+hue(nm);
+  return '<div class="av '+cls+'" style="'+st+'">'+(o.img?'':esc(nm.charAt(0).toUpperCase()))+'</div>';
+}
+function pic(p,cls){return '<div class="'+cls+'" style="'+(p.img?bgi(p.img):'background:'+p.c)+'">'+(p.img?'':p.e)+'</div>'}
+function unread(){return CHATS.reduce(function(a,c){return a+c.unread},0)}
+function dmIcon(){var n=unread();return '<button id="dm" aria-label="Pesan"><span class="ico">'+'<svg viewBox="0 0 24 24">'+P.send+'</svg>'+(n?'<span class="badge">'+n+'</span>':'')+'</span></button>'}
+
+var app=document.getElementById("app");
+var stack=[[START]];
+function go(v,a){stack.push([v,a]);draw();window.scrollTo(0,0)}
+function back(){if(stack.length>1)stack.pop();draw();window.scrollTo(0,0)}
+
+function bar(inner,line){return '<div class="bar'+(line?' line':'')+'">'+inner+'</div>'}
+function backBtn(){return '<button id="bk" aria-label="Kembali">'+ic("back")+'</button>'}
+
+function nav(){
+  var root=stack[0][0],inbox=stack[stack.length-1][0]==="inbox",n=unread();
+  var meAv=av(U,"xs").replace('class="av xs"','class="av '+(root==="me"&&!inbox?'on':'')+'"');
+  return '<div class="nav">'
+   +'<button aria-label="Beranda">'+ic("home",root==="home"&&!inbox?"on":"")+'</button>'
+   +'<button aria-label="Reels">'+ic("reels")+'</button>'
+   +'<button data-t="dm" aria-label="Pesan"><span class="ico '+(inbox?"on":"")+'"><svg viewBox="0 0 24 24">'+P.send+'</svg>'+(n?'<span class="badge">'+n+'</span>':'')+'</span></button>'
+   +'<button aria-label="Cari">'+ic("search")+'</button>'
+   +'<button data-t="me" aria-label="Profil">'+meAv+'</button></div>';
+}
+
+function cmHTML(c){
+  return '<div class="cm">'+av({u:c[0]},"sm")+'<div class="b"><p><b>'+esc(c[0])+'</b> '+esc(c[1])+'</p><p class="m">'+esc(c[2]||"")+' &nbsp; Balas</p></div>'+ic("heart")+'</div>';
+}
+function postHTML(i,full){
+  var p=POSTS[i];
+  return '<article><div class="row">'+av(U,"xs")+'<div class="sp"><b>'+esc(U.user)+'</b>'+(U.verified?VER:'')+'</div>'+ic("dots")+'</div>'
+   +pic(p,"photo")
+   +'<div class="acts">'+ic("heart")+ic("cmt")+ic("send")+'<span class="sp"></span>'+ic("save")+'</div>'
+   +'<div class="pad"><p><b>'+esc(p.likes)+' suka</b></p><p><b>'+esc(U.user)+'</b> '+esc(p.cap)+'</p>'
+   +(full?p.cm.map(cmHTML).join(""):(p.cm.length?'<div class="more">Lihat semua '+p.cm.length+' komentar</div>':''))
+   +'<p class="time">'+esc(p.time)+'</p></div></article>';
+}
+
+function home(){
+  var h=bar('<span class="logo">Instagram</span><span class="sp"></span>'+ic("heart")+dmIcon());
+  POSTS.forEach(function(_,i){h+=postHTML(i,false)});
+  return h;
+}
+function me(){
+  var h=bar('<span class="un">'+esc(U.user)+(U.verified?VER:'')+ic("chev")+'</span><span class="sp"></span>'+ic("plus")+ic("menu"));
+  h+='<div class="top">'+av(U,"lg")+'<div class="stats"><div><b>'+POSTS.length+'</b><span>kiriman</span></div><div><b>'+esc(U.followers)+'</b><span>pengikut</span></div><div><b>'+esc(U.following)+'</b><span>mengikuti</span></div></div></div>';
+  h+='<div class="info"><p class="nm">'+esc(U.name)+'</p><p>'+esc(U.bio)+'</p></div>';
+  h+='<div class="btns"><div>Edit profil</div><div>Bagikan profil</div></div>';
+  h+='<div class="tabs"><span class="on">'+ic("grid")+'</span><span>'+ic("reels")+'</span><span>'+ic("tag")+'</span></div><div class="grid">';
+  POSTS.forEach(function(p,i){h+='<button class="cell" data-i="'+i+'" aria-label="Buka kiriman '+(i+1)+'">'+pic(p,"photo")+'</button>'});
+  return h+'</div>';
+}
+function postView(i){
+  return bar(backBtn()+'<div><div class="mute" style="font-size:12px">'+esc(U.user)+'</div><div class="ttl">Kiriman</div></div>')+postHTML(i,true);
+}
+function inbox(){
+  var h=bar(backBtn()+'<span class="un" style="font-size:18px">'+esc(U.user)+ic("chev")+'</span><span class="sp"></span>'+ic("edit"));
+  h+='<div class="search">'+ic("search")+'Cari</div><div class="sub"><span>Pesan</span><span class="sp"></span><span class="blue">Permintaan</span></div>';
+  CHATS.forEach(function(c,i){
+    var l=c.m[c.m.length-1];
+    h+='<button class="ci'+(c.unread?' u':'')+'" data-c="'+i+'">'+av(c,"md")+'<div class="t"><b>'+esc(c.n)+'</b><span>'+(l[0]==="me"?"Anda: ":"")+esc(l[1])+' · '+esc(c.t)+'</span></div>'+(c.unread?'<span class="dot"></span>':'')+ic("cam")+'</button>';
+  });
+  return h;
+}
+function chat(i){
+  var c=CHATS[i];c.unread=0;
+  var h=bar(backBtn()+'<div class="hd">'+av(c,"xs")+'<div><b>'+esc(c.n)+'</b><span class="s">'+esc(c.sub||"")+'</span></div></div>'+ic("call")+ic("video"),true);
+  h+='<div class="msgs">';
+  c.m.forEach(function(m){h+=m[0]==="d"?'<div class="day">'+esc(m[1])+'</div>':'<div class="m'+(m[0]==="me"?' me':'')+'">'+esc(m[1])+'</div>'});
+  if(c.seen&&c.m[c.m.length-1][0]==="me")h+='<div class="seen">Dilihat</div>';
+  h+='</div><div class="inp"><div><span class="cam">'+ic("cam")+'</span><span class="sp">Kirim pesan...</span>'+ic("mic")+ic("img")+'</div></div>';
+  return h;
+}
+
+function draw(){
+  var s=stack[stack.length-1],v=s[0],h;
+  if(v==="home")h=home();else if(v==="me")h=me();else if(v==="post")h=postView(s[1]);else if(v==="inbox")h=inbox();else h=chat(s[1]);
+  var isChat=v==="chat";
+  app.className=isChat?"nonav":"";
+  app.innerHTML=h+(isChat?"":nav());
+  var q=function(s){return app.querySelectorAll(s)};
+  var b=document.getElementById("bk");if(b)b.onclick=back;
+  var d=document.getElementById("dm");if(d)d.onclick=function(){go("inbox")};
+  q(".cell").forEach(function(e){e.onclick=function(){go("post",+e.dataset.i)}});
+  q(".ci").forEach(function(e){e.onclick=function(){go("chat",+e.dataset.c)}});
+  q(".nav [data-t]").forEach(function(e){e.onclick=function(){
+    var t=e.dataset.t;
+    if(t==="dm")go("inbox");else{stack=[[t]];draw();window.scrollTo(0,0)}
+  }});
+}
+draw();
+</script>
+</body>
+</html>
